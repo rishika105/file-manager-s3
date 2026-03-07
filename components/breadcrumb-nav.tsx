@@ -1,7 +1,5 @@
 'use client';
 
-import { Home, ChevronRight } from 'lucide-react';
-
 interface BreadcrumbNavProps {
   currentPath: string;
   onNavigate: (index: number) => void;
@@ -11,26 +9,21 @@ export default function BreadcrumbNav({ currentPath, onNavigate }: BreadcrumbNav
   const parts = currentPath.split('/').filter(Boolean);
 
   return (
-    <div className="flex items-center gap-2 text-sm">
-      <button
-        onClick={() => onNavigate(-1)}
-        className="flex items-center gap-1 text-primary hover:text-primary/80 transition-colors"
-      >
-        <Home className="w-4 h-4" />
-        <span>Root</span>
+    <nav className="fm-breadcrumb">
+      <button className="fm-breadcrumb-item fm-breadcrumb-root" onClick={() => onNavigate(-1)}>
+        <span className="fm-bc-icon">⌂</span> Root
       </button>
-
-      {parts.map((part, index) => (
-        <div key={index} className="flex items-center gap-2">
-          <ChevronRight className="w-4 h-4 text-muted-foreground" />
+      {parts.map((part, i) => (
+        <span key={i} className="fm-breadcrumb-entry">
+          <span className="fm-breadcrumb-sep">›</span>
           <button
-            onClick={() => onNavigate(index)}
-            className="text-muted-foreground hover:text-primary transition-colors"
+            className={`fm-breadcrumb-item ${i === parts.length - 1 ? 'fm-breadcrumb-current' : ''}`}
+            onClick={() => onNavigate(i)}
           >
             {part}
           </button>
-        </div>
+        </span>
       ))}
-    </div>
+    </nav>
   );
 }

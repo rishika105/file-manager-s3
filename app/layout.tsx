@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "S3 File Manager",
-  description: "Modern S3 file management interface with drag-and-drop upload",
+  title: "S3 Vault — File Manager",
+  description: "AWS S3 bucket file manager",
   generator: "v0.app",
   viewport: {
     width: "device-width",
